@@ -18,6 +18,6 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python scrape.py
         env:
-          INGEST_URL: https://jobspilot-alpha.vercel.app/api/job/ingest/jobs
+          INGEST_URL: https://jobspilot-alpha.vercel.app/api/ingest/jobs
           INGEST_SECRET: ${{ secrets.INGEST_SECRET }}
           SKIP_LINKEDIN: "1"
