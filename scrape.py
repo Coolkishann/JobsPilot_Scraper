@@ -13,9 +13,14 @@ INGEST_URL = os.environ["INGEST_URL"]
 INGEST_SECRET = os.environ["INGEST_SECRET"]
 HOURS_OLD = int(os.environ.get("HOURS_OLD", "36"))
 DRY = os.environ.get("DRY_RUN") == "1"
+SKIP_LINKEDIN = os.environ.get("SKIP_LINKEDIN") == "1"
 
 TERMS = ["MERN stack developer", "React developer", "Node.js developer", "Full stack developer", "Next.js developer"]
-SITES = [("naukri", "Mumbai"), ("indeed", "Mumbai, Maharashtra"), ("linkedin", "Mumbai, Maharashtra")]
+SITES = [
+    ("naukri", "Mumbai"),
+    ("indeed", "Mumbai, Maharashtra"),
+    *([] if SKIP_LINKEDIN else [("linkedin", "Mumbai, Maharashtra")]),
+]
 
 STACK = r"\b(react|reactjs|react\.js|node|nodejs|node\.js|mern|next\.?js|javascript|typescript|express)\b"
 WRONG_TITLE = r"(?<!\w)(java|\.net|dotnet|c#|asp\.net|salesforce|php|laravel|python|django|data|android|ios|flutter|sap|qa|test|devops|ai|ml|blockchain|web ?3|intern|internship|trainee)(?!\w)"

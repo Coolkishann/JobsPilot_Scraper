@@ -20,3 +20,4 @@ jobs:
         env:
           INGEST_URL: https://jobspilot-alpha.vercel.app/api/job/ingest/jobs
           INGEST_SECRET: ${{ secrets.INGEST_SECRET }}
+          SKIP_LINKEDIN: "1"
